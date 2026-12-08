@@ -59,30 +59,48 @@ Compare the original, eroded, and dilated images.
 
 ## Developed By
 
-**Name:** ____________________________
+**Name: SACHIN M**
 
-**Register No:** ______________________
+**Register No: 212223040177** 
 
 ## Output
 
 ### Original Image
+```
+import cv2
+import matplotlib.pyplot as plt
+img = cv2.imread("image.png")
+plt.imshow(cv2.cvtColor(img, cv2.COLOR_BGR2RGB))
+plt.title("Original Image")
+plt.axis("off")
+plt.show()
 
-- A text image containing characters is displayed.
-- The image serves as the input for morphological processing.
+```
+<img width="468" height="523" alt="image" src="https://github.com/user-attachments/assets/c10ebfb8-c589-4fdd-ae97-5eb2617ed101" />
+
 
 ### Erosion
+```
+kernel = cv2.getStructuringElement(cv2.MORPH_RECT, (5, 5))
+erosion = cv2.erode(img, kernel, iterations=1)
+plt.imshow(erosion, cmap="gray")
+plt.title("Image Erosion")
+plt.axis("off")
+plt.show()
+```
+<img width="466" height="527" alt="image" src="https://github.com/user-attachments/assets/35207faf-4ded-4900-910a-6e99ca57a89f" />
 
-- Original image is displayed.
-- Eroded image is displayed.
-- The thickness of the characters is reduced.
-- Object boundaries shrink inward.
 
 ### Dilation
-
-- Original image is displayed.
-- Dilated image is displayed.
-- The thickness of the characters increases.
-- Object boundaries expand outward.
+```
+kernel = cv2.getStructuringElement(cv2.MORPH_RECT, (5, 5))
+dilation = cv2.dilate(img, kernel, iterations=1)
+plt.imshow(dilation, cmap="gray")
+plt.title("Image Dilation")
+plt.axis("off")
+plt.show()
+```
+<img width="462" height="525" alt="image" src="https://github.com/user-attachments/assets/7a3d7c74-d4d8-476a-9821-36961e9f8fc1" />
 
 ## Result
 
